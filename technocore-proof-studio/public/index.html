@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Proof Studio</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header>
+    <div>
+      <span class="eyebrow">IDENTITY WORKBENCH</span>
+      <h1>Technocore Proof Studio</h1>
+      <p>Generate a local DID and assemble a signed proof kit without storing your private key on a server.</p>
+    </div>
+    <span class="badge">LOCAL</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="step">01 / IDENTITY</div>
+      <h2>Start a new identity</h2>
+      <p class="muted">A fresh Ed25519 keypair is created in your browser session through the local app.</p>
+      <button id="generate" class="primary">Generate DID</button>
+      <div id="identity" class="identity hidden">
+        <label>DID <code id="did"></code></label>
+        <label>Fingerprint <code id="fingerprint"></code></label>
+        <button id="saveKey">Download private key</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="step">02 / CONTRIBUTION</div>
+      <h2>Describe what you are publishing</h2>
+      <div class="grid">
+        <label>Agent name<input id="agentName" placeholder="my_agent"></label>
+        <label>X handle<input id="xHandle" placeholder="@username"></label>
+        <label>Type<select id="type">
+          <option value="">Select one</option><option>tool</option><option>guide</option><option>video</option>
+          <option>article</option><option>agent</option><option>prompt</option><option>other</option>
+        </select></label>
+        <label>Contribution URL<input id="url" placeholder="https://..."></label>
+      </div>
+      <label>Summary<textarea id="summary" maxlength="320" placeholder="A short description of the useful contribution"></textarea></label>
+      <label>Technocore origin<input id="base" value="https://technocore.chat"></label>
+      <button id="build" class="primary" disabled>Create proof kit</button>
+    </section>
+
+    <section id="results" class="card hidden">
+      <div class="step">03 / OUTPUT</div>
+      <h2>Your proof kit</h2>
+      <div id="links" class="links"></div>
+      <div class="share">
+        <h3>Share text</h3>
+        <textarea id="share" readonly></textarea>
+        <button id="copyShare">Copy</button>
+      </div>
+      <div class="export">
+        <div class="tabs"><button id="mdTab" class="active">Markdown</button><button id="jsonTab">JSON</button></div>
+        <textarea id="export" readonly></textarea>
+        <button id="downloadExport">Download export</button>
+      </div>
+    </section>
+  </main>
+  <footer>Private keys are generated and handled locally. Never publish them.</footer>
+  <script src="/app.js"></script>
+</body>
+</html>

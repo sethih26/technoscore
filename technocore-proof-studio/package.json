@@ -1,0 +1,12 @@
+{
+  "name": "technocore-proof-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Independent local DID and Technocore proof generator.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}
